@@ -7,3 +7,5 @@ Microservicio de ejemplo (Node.js + Express) que consume la plantilla de CI cent
 - `.github/workflows/ci.yml`: no tiene pasos de construcción. Solo define la regla de concurrencia y llama al workflow reutilizable de ci-central, que construye, escanea con Trivy y publica en GHCR.
 
 Imagen publicada: `ghcr.io/ynunezgon/api-demo:sha-<commit>`.
+
+<!-- prueba de concurrencia 1 -->
