@@ -11,7 +11,7 @@ RUN npm test
 RUN npm ci --omit=dev
 
 # ---------- Etapa 2: producción ----------
-FROM node:14-alpine
+FROM node:24-alpine
 ENV NODE_ENV=production
 WORKDIR /app
 COPY --from=builder /app/node_modules ./node_modules
