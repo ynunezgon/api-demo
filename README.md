@@ -9,3 +9,5 @@ Microservicio de ejemplo (Node.js + Express) que consume la plantilla de CI cent
 Imagen publicada: `ghcr.io/ynunezgon/api-demo:sha-<commit>`.
 
 <!-- prueba de concurrencia 1 -->
+
+<!-- prueba de concurrencia 2 -->
