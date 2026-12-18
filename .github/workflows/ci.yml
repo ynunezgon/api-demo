@@ -1,0 +1,21 @@
+name: CI api-demo
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+# Optimización: un push nuevo en la misma rama cancela la corrida anterior
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  # Sin pasos de construcción: toda la lógica vive en ci-central
+  ci:
+    uses: ynunezgon/ci-central/.github/workflows/docker-ci.yml@main
+    permissions:
+      contents: read
+      packages: write
+    with:
+      image_name: api-demo
