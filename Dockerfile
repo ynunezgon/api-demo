@@ -1,5 +1,5 @@
 # ---------- Etapa 1: compilación ----------
-FROM node:14-alpine AS builder
+FROM node:24-alpine AS builder
 WORKDIR /app
 # Primero lo que cambia menos (aprovecha el caché de capas)
 COPY package*.json ./
