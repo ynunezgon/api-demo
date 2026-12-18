@@ -1,5 +1,5 @@
 # ---------- Etapa 1: compilación ----------
-FROM node:24-alpine AS builder
+FROM node:14-alpine AS builder
 WORKDIR /app
 # Primero lo que cambia menos (aprovecha el caché de capas)
 COPY package*.json ./
@@ -11,7 +11,7 @@ RUN npm test
 RUN npm ci --omit=dev
 
 # ---------- Etapa 2: producción ----------
-FROM node:24-alpine
+FROM node:14-alpine
 ENV NODE_ENV=production
 WORKDIR /app
 COPY --from=builder /app/node_modules ./node_modules
